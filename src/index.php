@@ -92,6 +92,10 @@ $gameOver = $game->isGameOver();
 
     <header class="header">
         <h1 class="title">Spaceship <span>Battle</span></h1>
+        <nav class="nav">
+            <a href="index.php" class="nav__link nav__link--active">Duel 1 tegen 1</a>
+            <a href="vlootgevecht.php" class="nav__link">Vlootgevecht</a>
+        </nav>
 
         <!-- Status-indicator: kiezen, wie aan de beurt is, of voorbij -->
         <?php if (!$game->isStarted()) { ?>

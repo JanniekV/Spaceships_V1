@@ -486,3 +486,212 @@ body {
 
 .choice__attack strong { color: var(--yellow); font-weight: normal; }
 .choice__attack span { color: var(--muted); }
+
+/* ===== Navigatie ===== */
+.nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.nav__link {
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+.nav__link:hover { color: var(--text); border-color: var(--text); }
+.nav__link--active { color: var(--green); border-color: var(--green); }
+
+/* ===== Vlootgevecht ===== */
+.fleet-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.5rem;
+}
+
+.fleet-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    color: var(--muted);
+}
+
+.fleet-form select {
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.4rem 0.6rem;
+}
+
+.btn--inline { width: auto; font-size: 0.85rem; padding: 0.6rem 1.2rem; }
+
+.turn--fleet {
+    color: var(--text);
+    border-color: var(--fleet-color);
+    box-shadow: 0 0 18px var(--fleet-color);
+}
+
+.turn--fleet strong { color: var(--fleet-color); }
+
+.fleets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.fleet { border-top: 4px solid var(--fleet-color); }
+.fleet--defeated { opacity: 0.55; }
+
+.fleet__name {
+    font-family: "Orbitron", sans-serif;
+    font-size: 1.1rem;
+    color: var(--fleet-color);
+    margin-bottom: 0.4rem;
+}
+
+.fleet__status {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+}
+
+.fleet__ships {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.fleet__ship {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+.fleet__ship img { width: 44px; height: 44px; }
+.fleet__ship--dead { filter: grayscale(1); opacity: 0.35; text-decoration: line-through; }
+
+.chart-box {
+    position: relative;
+    height: 320px;
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+}
+
+.chart-legend i,
+.stats-table .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 0.4rem;
+    vertical-align: middle;
+}
+
+.ranking {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 800px) {
+    .ranking { grid-template-columns: 1fr; }
+}
+
+.fleet-ranking {
+    list-style: none;
+    counter-reset: rank;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.fleet-ranking li {
+    counter-increment: rank;
+    display: grid;
+    grid-template-columns: 2rem 1fr auto;
+    align-items: baseline;
+    gap: 0.1rem 0.5rem;
+    padding: 0.75rem;
+    border-left: 4px solid var(--fleet-color);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.fleet-ranking li::before {
+    content: counter(rank) ".";
+    font-family: "Orbitron", sans-serif;
+    color: var(--muted);
+    grid-row: span 2;
+}
+
+.fleet-ranking__name { color: var(--text); }
+.fleet-ranking__score { font-family: "Orbitron", sans-serif; color: var(--text); }
+.fleet-ranking__meta { grid-column: 2 / 4; font-size: 0.75rem; color: var(--muted); }
+
+.formula {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.table-wrap { overflow-x: auto; }
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.stats-table th,
+.stats-table td {
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stats-table th { color: var(--muted); font-weight: normal; }
+.stats-table td:nth-child(n+4) { text-align: right; }
+.stats-table th:nth-child(n+4) { text-align: right; }
+
+.round-log { margin-bottom: 0.4rem; }
+
+.round-log summary {
+    cursor: pointer;
+    color: var(--muted);
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0;
+}
+
+.round-log .log__line { font-size: 0.85rem; line-height: 1.7; padding-left: 1rem; }
+.log__line--miss { color: var(--muted); }
