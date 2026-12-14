@@ -277,7 +277,23 @@ body {
 /* 6 kolommen: een aanval is 2 kolommen breed (3 naast elkaar), repareren/herladen 3 breed (2 naast elkaar) */
 .actions__attack  { grid-column: span 2; }
 .actions__support { grid-column: span 3; }
-.actions__attack .btn { padding: 0.75rem 0.4rem; }
+.actions__attack .btn {
+    padding: 0.75rem 0.4rem;
+    /* Kleiner en minder letterafstand, zodat lange namen als ZWERMRAKETTEN passen */
+    font-size: 0.66rem;
+    letter-spacing: 0.01em;
+    /* Vangnet: past een woord echt niet, dan breekt het af in plaats van uit de knop te steken */
+    overflow-wrap: anywhere;
+}
+
+/* Container query: kijkt naar de breedte van het knoppenblok zelf, niet van het scherm.
+   Is het blok smal (telefoon, of smalle kolom), dan komen de aanvallen onder elkaar. */
+.actions { container-type: inline-size; }
+
+@container (max-width: 400px) {
+    .actions__attack { grid-column: span 6; }
+    .actions__attack .btn { font-size: 0.8rem; }
+}
 
 .btn--reload { border-color: var(--blue); color: var(--blue); }
 .btn--reload:hover:not(:disabled) { background: rgba(58, 214, 255, 0.15); box-shadow: 0 0 16px rgba(58, 214, 255, 0.4); }
