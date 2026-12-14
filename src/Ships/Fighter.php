@@ -28,13 +28,13 @@ class Fighter extends Spaceship
     }
 
     // Verplicht, omdat createAttacks() abstract is in Spaceship.
-    // new Attack(naam, beschrijving, schade, ammo, cooldown)
+    // new Attack(naam, beschrijving, schade, ammo, cooldown, raakkans %)
     protected function createAttacks(): array
     {
         return [
-            'laser'  => new Attack('Laser', 'Snelle laserstraal', 20, 5, 0),
-            'raket'  => new Attack('Raket', 'Zoekt zijn doel', 35, 25, 2),
-            'salvo'  => new Attack('Salvo', 'Alles tegelijk afvuren', 55, 50, 4),
+            'laser'  => new Attack('Laser', 'Snelle laserstraal', 20, 5, 0, 90),
+            'raket'  => new Attack('Raket', 'Zoekt zijn doel', 35, 25, 2, 75),
+            'salvo'  => new Attack('Salvo', 'Alles tegelijk afvuren', 55, 50, 4, 60),
         ];
     }
 }

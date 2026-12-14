@@ -27,13 +27,13 @@ class Tank extends Spaceship
     }
 
     // Verplicht, omdat createAttacks() abstract is in Spaceship.
-    // new Attack(naam, beschrijving, schade, ammo, cooldown)
+    // new Attack(naam, beschrijving, schade, ammo, cooldown, raakkans %)
     protected function createAttacks(): array
     {
         return [
-            'kanon'   => new Attack('Kanon', 'Betrouwbaar zwaar kanon', 15, 5, 0),
-            'granaat' => new Attack('Granaat', 'Explodeert bij inslag', 30, 20, 4),
-            'railgun' => new Attack('Railgun', 'Verwoestend, maar traag', 45, 45, 6),
+            'kanon'   => new Attack('Kanon', 'Betrouwbaar zwaar kanon', 15, 5, 0, 85),
+            'granaat' => new Attack('Granaat', 'Explodeert bij inslag', 30, 20, 4, 70),
+            'railgun' => new Attack('Railgun', 'Verwoestend, maar traag', 45, 45, 6, 55),
         ];
     }
 }
