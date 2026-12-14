@@ -1,0 +1,13 @@
+{
+    "name": "yonder/spaceships",
+    "description": "Spaceship Battle - turn-based OOP game in PHP",
+    "type": "project",
+    "require": {
+        "php": ">=8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Spaceships\\": "src/"
+        }
+    }
+}

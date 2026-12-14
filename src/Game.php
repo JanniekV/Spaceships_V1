@@ -1,10 +1,14 @@
 <?php
 // De Game class is de "regisseur" van het gevecht. Hij bevat de schepen van beide spelers, een logboek
 // en houdt bij in welke fase het spel is (schepen kiezen of vechten) en wie er aan de beurt is.
-include_once 'Attack.php';
-include_once 'Spaceship.php';
-include_once 'Fighter.php';
-include_once 'Tank.php';
+
+namespace Spaceships;
+
+// De schepen staan in een sub-namespace (map src/Ships), dus die importeren we met use.
+// Attack staat in dezelfde namespace als Game en heeft geen use nodig.
+use Spaceships\Ships\Spaceship;
+use Spaceships\Ships\Fighter;
+use Spaceships\Ships\Tank;
 
 class Game
 {

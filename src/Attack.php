@@ -1,4 +1,9 @@
 <?php
+
+// Namespace: de "achternaam" van deze class. De volledige naam is nu Spaceships\Attack.
+// Volgens PSR-4 hoort de namespace Spaceships bij de map src/ (zie composer.json).
+namespace Spaceships;
+
 // Attack is de blauwdruk voor één aanval van een schip.
 // Elk schip heeft meerdere Attack-objecten. Een aanval weet zelf hoeveel schade hij doet, hoeveel
 // munitie hij kost en hoeveel beurten hij moet opladen (cooldown) nadat hij gebruikt is.

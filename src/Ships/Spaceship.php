@@ -1,5 +1,14 @@
 <?php
-include_once 'Attack.php';
+
+// Deze class staat in de map src/Ships, dus de namespace is Spaceships\Ships (PSR-4).
+namespace Spaceships\Ships;
+
+// use: zeg welke classes uit een andere namespace we hier gebruiken. De autoloader zoekt het
+// bestand er zelf bij, dus include_once is niet meer nodig.
+use Spaceships\Attack;
+// Exception is een ingebouwde PHP-class uit de globale namespace. Zonder deze regel zou PHP
+// zoeken naar Spaceships\Ships\Exception, en die bestaat niet.
+use Exception;
 
 // Spaceship is de parent class (basis-class) voor alle schepen.
 // Hij is abstract: je kunt geen "los" Spaceship maken met new Spaceship(), alleen een specifiek type

@@ -1,11 +1,11 @@
 <?php
-// De classes moeten ingeladen zijn VOOR session_start(), anders weet PHP niet hoe hij de opgeslagen
-// objecten uit de sessie weer moet terugbouwen.
-include_once 'Attack.php';
-include_once 'Spaceship.php';
-include_once 'Fighter.php';
-include_once 'Tank.php';
-include_once 'Game.php';
+// De autoloader van Composer. Dit is de enige require die nog nodig is: zodra je een class gebruikt,
+// zoekt de autoloader via de namespace (PSR-4) zelf het juiste bestand op en laadt het in.
+// Dat werkt ook bij session_start(): opgeslagen objecten worden automatisch teruggebouwd.
+require __DIR__ . '/../vendor/autoload.php';
+
+use Spaceships\Game;
+use Spaceships\Ships\Spaceship;
 
 session_start();
 

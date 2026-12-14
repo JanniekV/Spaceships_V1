@@ -1,5 +1,10 @@
 <?php
-include_once 'Spaceship.php';
+
+namespace Spaceships\Ships;
+
+// Spaceship staat in dezelfde namespace (Spaceships\Ships), dus daarvoor is geen use nodig.
+// Attack staat in een andere namespace, die importeren we wel.
+use Spaceships\Attack;
 
 // Fighter is een child class van Spaceship (extends).
 // Hij erft alles van Spaceship, maar is agressief: sterke aanvallen die snel weer opladen,

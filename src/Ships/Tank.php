@@ -1,5 +1,10 @@
 <?php
-include_once 'Spaceship.php';
+
+namespace Spaceships\Ships;
+
+// Spaceship staat in dezelfde namespace (Spaceships\Ships), dus daarvoor is geen use nodig.
+// Attack staat in een andere namespace, die importeren we wel.
+use Spaceships\Attack;
 
 // Tank is een child class van Spaceship (extends).
 // Hij is zwaar en taai: veel HP, maar zijn sterke aanvallen laden langzaam op.
