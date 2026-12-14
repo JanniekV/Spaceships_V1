@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="bomberBody" x1="0" x2="1">
+      <stop offset="0" stop-color="#5d6a86"/>
+      <stop offset="0.5" stop-color="#b7c3dd"/>
+      <stop offset="1" stop-color="#55617c"/>
+    </linearGradient>
+    <linearGradient id="bomberFlame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#ffd23f"/>
+      <stop offset="1" stop-color="#ffd23f" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- twee vlammen -->
+  <path d="M33 74 Q37 94 41 74 Z" fill="url(#bomberFlame)"/>
+  <path d="M59 74 Q63 94 67 74 Z" fill="url(#bomberFlame)"/>
+  <!-- brede deltavleugel -->
+  <path d="M50 22 L6 64 L10 70 L50 58 L90 70 L94 64 Z" fill="#ffd23f"/>
+  <path d="M50 30 L16 62 L50 54 L84 62 Z" fill="#000" opacity="0.2"/>
+  <!-- motoren -->
+  <rect x="31" y="52" width="12" height="23" rx="4" fill="#2a3040" stroke="#ffd23f" stroke-width="1.5"/>
+  <rect x="57" y="52" width="12" height="23" rx="4" fill="#2a3040" stroke="#ffd23f" stroke-width="1.5"/>
+  <!-- romp -->
+  <path d="M50 8 C58 18 60 40 59 74 L41 74 C40 40 42 18 50 8 Z" fill="url(#bomberBody)" stroke="#2a3040" stroke-width="1.5"/>
+  <!-- cockpit -->
+  <path d="M50 16 C54 22 54 28 50 31 C46 28 46 22 50 16 Z" fill="#0b2a4a" stroke="#ffd23f" stroke-width="1.5"/>
+  <!-- bommen onder de vleugels -->
+  <ellipse cx="22" cy="60" rx="3.5" ry="6" fill="#2a3040" stroke="#ffd23f" stroke-width="1.2"/>
+  <ellipse cx="78" cy="60" rx="3.5" ry="6" fill="#2a3040" stroke="#ffd23f" stroke-width="1.2"/>
+  <!-- bommenluik -->
+  <rect x="45" y="44" width="10" height="16" rx="2" fill="#2a3040"/>
+  <line x1="50" y1="45" x2="50" y2="59" stroke="#ffd23f" stroke-width="1.2"/>
+</svg>

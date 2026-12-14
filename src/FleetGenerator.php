@@ -6,6 +6,7 @@ use Spaceships\Ships\Spaceship;
 use Spaceships\Ships\Fighter;
 use Spaceships\Ships\Tank;
 use Spaceships\Ships\Scout;
+use Spaceships\Ships\Bomber;
 use InvalidArgumentException;
 
 // De FleetGenerator is de randomizer: hij maakt vloten met een willekeurig aantal willekeurige schepen.
@@ -18,6 +19,7 @@ class FleetGenerator
         Fighter::class,
         Tank::class,
         Scout::class,
+        Bomber::class,
     ];
 
     // Elke vloot krijgt een eigen naam en kleur (er zijn afbeeldingen voor deze vier kleuren).

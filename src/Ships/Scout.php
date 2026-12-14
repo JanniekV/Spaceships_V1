@@ -7,8 +7,8 @@ namespace Spaceships\Ships;
 use Spaceships\Attack;
 
 // Scout is een child class van Spaceship (extends).
-// Een klein, licht verkenningsschip: minder HP en minder schade per schot, maar hij raakt bijna
-// altijd, heeft veel munitie en zijn sterkere aanvallen laden snel weer op.
+// Een klein, licht verkenningsschip: minder HP en minder schade per schot, maar hij raakt vaak,
+// heeft veel munitie en zijn sterkere aanvallen laden snel weer op.
 class Scout extends Spaceship
 {
     // Eigen waarden. Die overschrijven de standaardwaarden van de parent class.
@@ -24,7 +24,7 @@ class Scout extends Spaceship
     // Verplicht, omdat getDescription() abstract is in Spaceship.
     public function getDescription(): string
     {
-        return 'Licht en precies. Minder HP, maar raakt bijna altijd en laadt snel op.';
+        return 'Licht en precies. Minder HP, maar raakt vaak en laadt snel op.';
     }
 
     // Verplicht, omdat createAttacks() abstract is in Spaceship.
@@ -32,9 +32,9 @@ class Scout extends Spaceship
     protected function createAttacks(): array
     {
         return [
-            'pulslaser'     => new Attack('Pulslaser', 'Snelle, zuivere puls', 20, 5, 0, 95),
-            'precisieschot' => new Attack('Precisieschot', 'Gericht op een zwakke plek', 30, 15, 1, 90),
-            'zwermraketten' => new Attack('Zwermraketten', 'Kleine raketten die hun doel volgen', 45, 35, 2, 85),
+            'pulslaser'     => new Attack('Pulslaser', 'Snelle, zuivere puls', 20, 5, 0, 90),
+            'precisieschot' => new Attack('Precisieschot', 'Gericht op een zwakke plek', 30, 15, 1, 85),
+            'zwermraketten' => new Attack('Zwermraketten', 'Kleine raketten die hun doel volgen', 45, 35, 2, 80),
         ];
     }
 }
