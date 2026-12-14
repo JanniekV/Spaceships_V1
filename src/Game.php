@@ -9,6 +9,7 @@ namespace Spaceships;
 use Spaceships\Ships\Spaceship;
 use Spaceships\Ships\Fighter;
 use Spaceships\Ships\Tank;
+use Spaceships\Ships\Scout;
 
 class Game
 {
@@ -34,6 +35,7 @@ class Game
         return [
             'fighter' => new Fighter(),
             'tank' => new Tank(),
+            'scout' => new Scout(),
         ];
     }
 
@@ -233,6 +235,8 @@ class Game
                 return new Fighter();
             case 'tank':
                 return new Tank();
+            case 'scout':
+                return new Scout();
             default:
                 return null;
         }

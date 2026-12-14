@@ -111,7 +111,8 @@ $gameOver = $game->isGameOver();
         <?php } ?>
     </header>
 
-    <main class="dashboard">
+    <!-- Tijdens het kiezen krijgen de spelerpanelen de volle breedte, zodat alle schepen naast elkaar passen -->
+    <main class="dashboard <?= $game->isStarted() ? '' : 'dashboard--select' ?>">
 
         <section class="ships">
             <?php if (!$game->isStarted()) { ?>

@@ -393,14 +393,17 @@ body {
 .ship--blue .select__hint strong { color: var(--blue); }
 .ship--red  .select__hint strong { color: var(--red); }
 
+/* Kiesfase: schepen over de volle breedte, het logboek eronder */
+.dashboard--select .ships { grid-column: 1 / -1; grid-row: 1; }
+.dashboard--select .log   { grid-column: 1 / -1; grid-row: 2; }
+.dashboard--select .log__screen { height: 220px; }
+
+/* auto-fit: zoveel kaarten naast elkaar als er passen (minimaal 180px breed).
+   Komt er later een vierde schip bij, dan schuift die vanzelf mee. */
 .choices {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 1rem;
-}
-
-@media (max-width: 500px) {
-    .choices { grid-template-columns: 1fr; }
 }
 
 .choices form { display: flex; }
