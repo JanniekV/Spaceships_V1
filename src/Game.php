@@ -10,6 +10,7 @@ use Spaceships\Ships\Spaceship;
 use Spaceships\Ships\Fighter;
 use Spaceships\Ships\Tank;
 use Spaceships\Ships\Scout;
+use Spaceships\Ships\Bomber;
 
 class Game
 {
@@ -36,6 +37,7 @@ class Game
             'fighter' => new Fighter(),
             'tank' => new Tank(),
             'scout' => new Scout(),
+            'bomber' => new Bomber(),
         ];
     }
 
@@ -160,8 +162,16 @@ class Game
         // zijn eigen aanvallen, maar ze worden op dezelfde manier gebruikt (polymorfisme).
         $damage = $attacker->shoot($attackKey);
 
+        // Raakt het schot? De raakkans van de aanval bepaalt het. Bij een misser is de beurt wel
+        // gebruikt: de ammo is op en de cooldown loopt, net als in een echt gevecht.
+        if (!$attack->rollHit()) {
+            $this->addLog("$attackerName vuurt " . $attack->getName() . " af op $targetName, maar mist!", 'miss');
+            $this->nextTurn();
+            return;
+        }
+
         $target->hit($damage);
-        $this->addLog("$attackerName gebruikt " . $attack->getName() . " op $targetName ($damage schade).", 'attack');
+        $this->addLog("$attackerName raakt $targetName met " . $attack->getName() . " ($damage schade).", 'attack');
 
         $this->addLog("$targetName heeft nog {$target->hitPoints} HP.", 'hit');
 
@@ -237,6 +247,8 @@ class Game
                 return new Tank();
             case 'scout':
                 return new Scout();
+            case 'bomber':
+                return new Bomber();
             default:
                 return null;
         }

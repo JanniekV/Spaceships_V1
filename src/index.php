@@ -147,7 +147,7 @@ $gameOver = $game->isGameOver();
                                             <?php foreach ($example->getAttacks() as $attack) { ?>
                                                 <span class="choice__attack">
                                                     <strong><?= $attack->getName() ?></strong>
-                                                    <span><?= $attack->getDamage() ?> schade &middot; <?= $attack->getAmmoCost() ?> ammo</span>
+                                                    <span><?= $attack->getDamage() ?> schade &middot; <?= $attack->getAmmoCost() ?> ammo &middot; <?= $attack->getAccuracy() ?>% raak</span>
                                                 </span>
                                             <?php } ?>
                                         </span>
@@ -208,6 +208,7 @@ $gameOver = $game->isGameOver();
                                         <?= (!$myTurn || !$ship->canUseAttack($attackKey)) ? 'disabled' : '' ?>>
                                         <?= $attack->getName() ?>
                                         <small><?= $attack->getDamage() ?> schade &middot; <?= $attack->getAmmoCost() ?> ammo</small>
+                                        <small><?= $attack->getAccuracy() ?>% raakkans</small>
                                         <small class="btn__cooldown">
                                             <?php if ($onCooldown) { ?>
                                                 Laadt op: nog <?= $attack->getRemainingCooldown() ?> beurt(en)
