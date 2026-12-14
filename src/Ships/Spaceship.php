@@ -38,6 +38,7 @@ abstract class Spaceship
 
     // protected: alleen deze class en de child classes mogen hier bij.
     protected string $type = 'Spaceship';
+    protected string $name = '';   // naam binnen een vloot, bijv. 'Fighter 2' (leeg = het type)
     protected array $attacks = []; // de Attack-objecten van dit schip, bijv. ['laser' => Attack]
 
     // ===== Constructor =====
@@ -78,6 +79,18 @@ abstract class Spaceship
     public function getType(): string
     {
         return $this->type;
+    }
+
+    // Heeft het schip (nog) geen naam gekregen? Dan gebruiken we het type als naam.
+    public function getName(): string
+    {
+        return $this->name !== '' ? $this->name : $this->type;
+    }
+
+    // Setter: de Fleet geeft elk schip een eigen naam, zodat je ze in de ranking uit elkaar houdt.
+    public function setName(string $name): void
+    {
+        $this->name = $name;
     }
 
     public function getAttacks(): array
